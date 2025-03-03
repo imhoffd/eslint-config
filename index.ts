@@ -15,7 +15,6 @@ const config: ConfigArray = tseslint.config(
   oxlint.configs['flat/recommended'],
   {
     plugins: {
-      unicorn,
       perfectionist,
     },
     settings: {
