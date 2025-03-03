@@ -135,7 +135,6 @@ const config: ConfigArray = tseslint.config(
             ref: '^ref$',
           },
           ignoreCase: false,
-          matcher: 'regex',
         },
       ],
     },
