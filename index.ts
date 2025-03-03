@@ -84,7 +84,7 @@ const config: ConfigArray = tseslint.config(
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['~/**', '@src/**'],
+          internalPattern: ['^~/.*', '^@src/.*'],
           groups: [
             'type',
             ['builtin', 'external'],
@@ -99,11 +99,11 @@ const config: ConfigArray = tseslint.config(
           ],
           customGroups: {
             value: {
-              fp: '@fp/**',
-              public: '@public/**',
+              fp: '^@fp/.*',
+              public: '^@public/.*',
             },
             type: {
-              'fp-type': '@fp/**',
+              'fp-type': '^@fp/.*',
             },
           },
         },
