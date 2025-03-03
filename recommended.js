@@ -1,6 +1,8 @@
-module.exports = {
-  extends: ['./index', 'plugin:import/typescript', 'plugin:oxlint/recommended'],
-  plugins: ['import', 'import-alias', 'canonical'],
+import index from './index'
+import tseslint from 'typescript-eslint'
+
+export default tseslint.config(index, {
+  plugins: {},
   rules: {
     // https://eslint.org/docs/rules/
     'no-shadow': 'off',
@@ -12,7 +14,7 @@ module.exports = {
     ],
 
     // https://github.com/gajus/eslint-plugin-canonical
-    'canonical/filename-match-exported': 'error',
+    // 'canonical/filename-match-exported': 'error',
 
     // https://github.com/typescript-eslint/typescript-eslint/tree/master/packages/eslint-plugin/docs/rules
     '@typescript-eslint/array-type': 'error',
@@ -42,40 +44,40 @@ module.exports = {
     '@typescript-eslint/switch-exhaustiveness-check': 'error',
 
     // https://github.com/benmosher/eslint-plugin-import
-    'import/first': 'error',
-    'import/prefer-default-export': ['error', { target: 'any' }],
-    'import/newline-after-import': 'error',
-    'import/no-anonymous-default-export': [
-      'error',
-      {
-        allowCallExpression: true,
-        allowObject: true,
-      },
-    ],
-    'import/no-duplicates': 'error',
-    'import/no-mutable-exports': 'error',
+    // 'import/first': 'error',
+    // 'import/prefer-default-export': ['error', { target: 'any' }],
+    // 'import/newline-after-import': 'error',
+    // 'import/no-anonymous-default-export': [
+    //   'error',
+    //   {
+    //     allowCallExpression: true,
+    //     allowObject: true,
+    //   },
+    // ],
+    // 'import/no-duplicates': 'error',
+    // 'import/no-mutable-exports': 'error',
 
-    // https://github.com/steelsojka/eslint-import-alias
-    'import-alias/import-alias': [
-      'error',
-      {
-        relativeDepth: 1,
-        aliases: [
-          {
-            alias: '@src',
-            matcher: '^src',
-          },
-          {
-            alias: '@fp',
-            matcher: '^src/lib/fp',
-          },
-          {
-            alias: '@public',
-            matcher: '^public',
-          },
-        ],
-      },
-    ],
+    // // https://github.com/steelsojka/eslint-import-alias
+    // 'import-alias/import-alias': [
+    //   'error',
+    //   {
+    //     relativeDepth: 1,
+    //     aliases: [
+    //       {
+    //         alias: '@src',
+    //         matcher: '^src',
+    //       },
+    //       {
+    //         alias: '@fp',
+    //         matcher: '^src/lib/fp',
+    //       },
+    //       {
+    //         alias: '@public',
+    //         matcher: '^public',
+    //       },
+    //     ],
+    //   },
+    // ],
 
     // https://github.com/francoismassart/eslint-plugin-tailwindcss/tree/master/docs/rules
     'tailwindcss/classnames-order': 'error',
@@ -96,8 +98,8 @@ module.exports = {
         './src/lib/fp/**/*.ts',
       ],
       rules: {
-        'canonical/filename-match-exported': 'off',
-        'import/prefer-default-export': 'off',
+        // 'canonical/filename-match-exported': 'off',
+        // 'import/prefer-default-export': 'off',
       },
     },
     {
@@ -116,8 +118,8 @@ module.exports = {
     {
       files: 'index.{js,jsx,ts,tsx}',
       rules: {
-        'import/prefer-default-export': 'off',
+        // 'import/prefer-default-export': 'off',
       },
     },
   ],
-}
+})

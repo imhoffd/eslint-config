@@ -1,6 +1,11 @@
-module.exports = {
-  extends: ['next/core-web-vitals', './recommended'],
-  plugins: ['react'],
+import tseslint from 'typescript-eslint'
+import recommended from './recommended'
+import react from 'eslint-plugin-react'
+
+export default tseslint.config(recommended, react.configs.flat.recommended, {
+  plugins: {
+    react,
+  },
   rules: {
     // https://github.com/jsx-eslint/eslint-plugin-react
     'react/react-in-jsx-scope': 'error',
@@ -20,9 +25,9 @@ module.exports = {
     {
       files: ['./src/pages/**/*', './src/app/**/*'],
       rules: {
-        'canonical/filename-match-exported': 'off',
-        'import/prefer-default-export': 'off',
+        // 'canonical/filename-match-exported': 'off',
+        // 'import/prefer-default-export': 'off',
       },
     },
   ],
-}
+})
