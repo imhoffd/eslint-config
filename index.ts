@@ -1,12 +1,12 @@
 import eslint from '@eslint/js'
-import tseslint from 'typescript-eslint'
-import prettier from 'eslint-config-prettier'
+import tseslint, { type ConfigArray } from 'typescript-eslint'
+import prettier from 'eslint-plugin-prettier/recommended'
 import tailwindcss from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
 import perfectionist from 'eslint-plugin-perfectionist'
 import oxlint from 'eslint-plugin-oxlint'
 
-export default tseslint.config(
+const config: ConfigArray = tseslint.config(
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   prettier,
@@ -17,7 +17,6 @@ export default tseslint.config(
     plugins: {
       unicorn,
       perfectionist,
-      oxlint,
     },
     settings: {
       tailwindcss: {
@@ -38,10 +37,10 @@ export default tseslint.config(
       ],
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-this-alias': 'off',
-      '@typescript-eslint/no-unnecessary-condition': [
-        'error',
-        { allowConstantLoopConditions: true },
-      ],
+      // '@typescript-eslint/no-unnecessary-condition': [
+      //   'error',
+      //   { allowConstantLoopConditions: true },
+      // ],
       // Disabled until they add an option to ignore it in `switch` statements
       '@typescript-eslint/no-unnecessary-condition': 'off',
       '@typescript-eslint/no-unnecessary-type-parameters': 'off',
@@ -143,3 +142,5 @@ export default tseslint.config(
     },
   },
 )
+
+export default config
