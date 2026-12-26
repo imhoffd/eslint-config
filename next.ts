@@ -1,14 +1,15 @@
-import tseslint, { type ConfigArray } from 'typescript-eslint'
+import { fixupPluginRules } from '@eslint/compat'
+import { type Config, defineConfig } from 'eslint/config'
 import recommended from './recommended.js'
-import react from 'eslint-plugin-react'
+import reactPlugin from 'eslint-plugin-react'
 
-const config: ConfigArray = tseslint.config(
+// Some rules use context and source code methods that ESLint 10 removed
+const react = fixupPluginRules(reactPlugin)
+
+const config: Config[] = defineConfig(
   recommended,
-  react.configs.flat.recommended,
+  { ...reactPlugin.configs.flat.recommended, plugins: { react } },
   {
-    plugins: {
-      react,
-    },
     rules: {
       // https://github.com/jsx-eslint/eslint-plugin-react
       'react/react-in-jsx-scope': 'error',

@@ -1,7 +1,7 @@
 import index from './index.js'
-import tseslint, { type ConfigArray } from 'typescript-eslint'
+import { type Config, defineConfig } from 'eslint/config'
 
-const config: ConfigArray = tseslint.config(
+const config: Config[] = defineConfig(
   index,
   {
     plugins: {},
@@ -85,7 +85,6 @@ const config: ConfigArray = tseslint.config(
       'tailwindcss/classnames-order': 'error',
       'tailwindcss/enforces-negative-arbitrary-values': 'error',
       'tailwindcss/enforces-shorthand': 'error',
-      'tailwindcss/migration-from-tailwind-2': 'error',
       'tailwindcss/no-contradicting-classname': 'error',
       'tailwindcss/no-custom-classname': 'error',
     },
@@ -95,7 +94,7 @@ const config: ConfigArray = tseslint.config(
       // tests, stories, etc.
       './**/*.{stories,spec,test,testcases,css}.{js,jsx,ts,tsx}',
       // config files
-      '*.config.{js,ts}',
+      '**/*.config.{js,ts}',
       // fp-ts and fp-ts-std re-export facade
       './src/lib/fp/**/*.ts',
     ],
@@ -118,7 +117,7 @@ const config: ConfigArray = tseslint.config(
     },
   },
   {
-    files: ['index.{js,jsx,ts,tsx}'],
+    files: ['**/index.{js,jsx,ts,tsx}'],
     rules: {
       // 'import/prefer-default-export': 'off',
     },
