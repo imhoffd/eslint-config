@@ -50,6 +50,28 @@ and later), TypeScript below 6.1, Tailwind CSS 4, Prettier 3 and oxlint 1.99.
 :memo: You can also use the base rule set, `@imhoff/eslint-config`, or the rule
 set for React and Next.js, `@imhoff/eslint-config/next`.
 
+### With Next.js
+
+`@imhoff/eslint-config/next` needs `next` to be installed.
+
+Rules that oxlint also has are turned off in ESLint, including
+`react-hooks/exhaustive-deps` and most Next.js and accessibility rules. oxlint
+only reports them if you turn on its plugins in `.oxlintrc.json`:
+
+```json
+{
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "jsx-a11y",
+    "nextjs"
+  ]
+}
+```
+
 ### With Tailwind CSS
 
 Classes are checked against Tailwind's default theme. If you have your own

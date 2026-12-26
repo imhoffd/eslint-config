@@ -51,6 +51,12 @@ const config: Config[] = defineConfig(
       'curly': ['error', 'all'],
       'no-constant-condition': 'off',
       'no-fallthrough': 'off',
+      // The defaults allow functions in blocks since ESLint 9
+      'no-inner-declarations': [
+        'error',
+        'functions',
+        { blockScopedFunctions: 'disallow' },
+      ],
       'sort-imports': 'off',
 
       // https://github.com/typescript-eslint/typescript-eslint/tree/master/packages/eslint-plugin/docs/rules

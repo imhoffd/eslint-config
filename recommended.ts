@@ -1,10 +1,31 @@
 import index from './index.js'
+import { fixupPluginRules } from '@eslint/compat'
 import { type Config, defineConfig } from 'eslint/config'
+import canonical from 'eslint-plugin-canonical'
+// @ts-expect-error -- the package has no types
+import importAlias from 'eslint-plugin-import-alias'
+import { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
+import { importPlugin } from './plugins.js'
+
+const { settings: importSettings } = importConfigs.typescript
 
 const config: Config[] = defineConfig(
   index,
   {
-    plugins: {},
+    plugins: {
+      canonical,
+      'import': importPlugin,
+      // Uses a context method that ESLint 10 removed
+      'import-alias': fixupPluginRules(importAlias),
+    },
+    settings: {
+      ...importSettings,
+      // Use the built-in resolver. The upstream config needs
+      // eslint-import-resolver-typescript to be installed.
+      'import-x/resolver': {
+        node: { extensions: importSettings?.['import-x/extensions'] },
+      },
+    },
     rules: {
       // https://eslint.org/docs/rules/
       'no-shadow': 'off',
@@ -16,7 +37,7 @@ const config: Config[] = defineConfig(
       ],
 
       // https://github.com/gajus/eslint-plugin-canonical
-      // 'canonical/filename-match-exported': 'error',
+      'canonical/filename-match-exported': 'error',
 
       // https://github.com/typescript-eslint/typescript-eslint/tree/master/packages/eslint-plugin/docs/rules
       '@typescript-eslint/array-type': 'error',
@@ -45,41 +66,41 @@ const config: Config[] = defineConfig(
       '@typescript-eslint/no-shadow': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
 
-      // https://github.com/benmosher/eslint-plugin-import
-      // 'import/first': 'error',
-      // 'import/prefer-default-export': ['error', { target: 'any' }],
-      // 'import/newline-after-import': 'error',
-      // 'import/no-anonymous-default-export': [
-      //   'error',
-      //   {
-      //     allowCallExpression: true,
-      //     allowObject: true,
-      //   },
-      // ],
-      // 'import/no-duplicates': 'error',
-      // 'import/no-mutable-exports': 'error',
+      // https://github.com/un-ts/eslint-plugin-import-x
+      'import/first': 'error',
+      'import/prefer-default-export': ['error', { target: 'any' }],
+      'import/newline-after-import': 'error',
+      'import/no-anonymous-default-export': [
+        'error',
+        {
+          allowCallExpression: true,
+          allowObject: true,
+        },
+      ],
+      'import/no-duplicates': 'error',
+      'import/no-mutable-exports': 'error',
 
-      // // https://github.com/steelsojka/eslint-import-alias
-      // 'import-alias/import-alias': [
-      //   'error',
-      //   {
-      //     relativeDepth: 1,
-      //     aliases: [
-      //       {
-      //         alias: '@src',
-      //         matcher: '^src',
-      //       },
-      //       {
-      //         alias: '@fp',
-      //         matcher: '^src/lib/fp',
-      //       },
-      //       {
-      //         alias: '@public',
-      //         matcher: '^public',
-      //       },
-      //     ],
-      //   },
-      // ],
+      // https://github.com/steelsojka/eslint-import-alias
+      'import-alias/import-alias': [
+        'error',
+        {
+          relativeDepth: 1,
+          aliases: [
+            {
+              alias: '@src',
+              matcher: '^src',
+            },
+            {
+              alias: '@fp',
+              matcher: '^src/lib/fp',
+            },
+            {
+              alias: '@public',
+              matcher: '^public',
+            },
+          ],
+        },
+      ],
 
       // https://github.com/francoismassart/eslint-plugin-tailwindcss/tree/master/docs/rules
       'tailwindcss/classnames-order': 'error',
@@ -99,8 +120,8 @@ const config: Config[] = defineConfig(
       './src/lib/fp/**/*.ts',
     ],
     rules: {
-      // 'canonical/filename-match-exported': 'off',
-      // 'import/prefer-default-export': 'off',
+      'canonical/filename-match-exported': 'off',
+      'import/prefer-default-export': 'off',
     },
   },
   {
@@ -119,7 +140,7 @@ const config: Config[] = defineConfig(
   {
     files: ['**/index.{js,jsx,ts,tsx}'],
     rules: {
-      // 'import/prefer-default-export': 'off',
+      'import/prefer-default-export': 'off',
     },
   },
 )

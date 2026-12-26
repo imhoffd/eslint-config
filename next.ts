@@ -1,14 +1,44 @@
-import { fixupPluginRules } from '@eslint/compat'
 import { type Config, defineConfig } from 'eslint/config'
+import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
+import react from 'eslint-plugin-react'
+import tseslint from 'typescript-eslint'
+import { importPlugin, reactPlugin } from './plugins.js'
 import recommended from './recommended.js'
-import reactPlugin from 'eslint-plugin-react'
 
-// Some rules use context and source code methods that ESLint 10 removed
-const react = fixupPluginRules(reactPlugin)
+const sharedPlugins: Config['plugins'] = {
+  '@typescript-eslint': tseslint.plugin,
+  'import': importPlugin,
+  'react': reactPlugin,
+}
+
+const next = (nextCoreWebVitals as Config[]).map(
+  ({ plugins, settings, ...config }): Config => ({
+    ...config,
+    ...(plugins && {
+      plugins: Object.fromEntries(
+        Object.entries(plugins).map(([name, plugin]) => [
+          name,
+          sharedPlugins[name] ?? plugin,
+        ]),
+      ),
+    }),
+    // eslint-plugin-import-x reads `import-x/` settings
+    ...(settings && {
+      settings: Object.fromEntries(
+        Object.entries(settings).map(([name, value]) => [
+          name.replace(/^import\//, 'import-x/'),
+          value,
+        ]),
+      ),
+    }),
+  }),
+)
 
 const config: Config[] = defineConfig(
+  { ...react.configs.flat.recommended, plugins: { react: reactPlugin } },
+  next,
+  // Comes last so that its oxlint config also applies to the rules above
   recommended,
-  { ...reactPlugin.configs.flat.recommended, plugins: { react } },
   {
     rules: {
       // https://github.com/jsx-eslint/eslint-plugin-react
@@ -29,8 +59,8 @@ const config: Config[] = defineConfig(
   {
     files: ['./src/pages/**/*', './src/app/**/*'],
     rules: {
-      // 'canonical/filename-match-exported': 'off',
-      // 'import/prefer-default-export': 'off',
+      'canonical/filename-match-exported': 'off',
+      'import/prefer-default-export': 'off',
     },
   },
 )
