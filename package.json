@@ -20,10 +20,26 @@
     "url": "https://github.com/imhoffd/eslint-config/issues"
   },
   "homepage": "https://github.com/imhoffd/eslint-config#readme",
-  "scripts": {
-    "prepublish": "pnpm run build",
-    "build": "tsc"
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "recommended.js",
+    "recommended.d.ts",
+    "next.js",
+    "next.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
+  "scripts": {
+    "lint": "pnpm run prettier --check",
+    "fmt": "pnpm run prettier --write",
+    "prettier": "prettier \"**/*.{ts,json,md,yml}\"",
+    "build": "tsc",
+    "prepare": "pnpm run build",
+    "test": "node --import ./index.js --import ./recommended.js --import ./next.js --eval 0"
+  },
+  "packageManager": "pnpm@10.34.10",
   "dependencies": {
     "@eslint/js": "^9.21.0",
     "eslint-config-next": "^15.2.0",
