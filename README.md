@@ -54,9 +54,9 @@ set for React and Next.js, `@imhoff/eslint-config/next`.
 
 `@imhoff/eslint-config/next` needs `next` to be installed.
 
-Rules that oxlint also has are turned off in ESLint, including
-`react-hooks/exhaustive-deps` and most Next.js and accessibility rules. oxlint
-only reports them if you turn on its plugins in `.oxlintrc.json`:
+Rules that oxlint also has are turned off in ESLint, including most Next.js and
+accessibility rules. oxlint only reports them if you turn on its plugins in
+`.oxlintrc.json`:
 
 ```json
 {

@@ -54,6 +54,11 @@ const config: Config[] = defineConfig(
       'react/jsx-no-leaked-render': ['error', { validStrategies: ['ternary'] }],
       'react/forward-ref-uses-ref': 'error',
       'react/no-unstable-nested-components': ['error', { allowAsProps: true }],
+
+      // https://github.com/facebook/react/tree/main/packages/eslint-plugin-react-hooks
+      // The oxlint config turns this off, but oxlint only reports it with its
+      // `react` plugin, which is not on by default
+      'react-hooks/exhaustive-deps': 'warn',
     },
   },
   {
