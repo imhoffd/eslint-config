@@ -89,25 +89,35 @@ const config: Config[] = defineConfig(
       // Setting `onmessage` also starts a `MessagePort`
       'unicorn/prefer-add-event-listener': 'off',
       'unicorn/prefer-code-point': 'off',
+      // The fixes of this rule and `prefer-early-return` give conditions such as
+      // `if (!(a && b))`
+      'unicorn/prefer-continue': 'off',
+      'unicorn/prefer-early-return': 'off',
       'unicorn/prefer-event-target': 'off',
       'unicorn/prefer-export-from': 'off',
       'unicorn/prefer-global-this': 'off',
+      'unicorn/prefer-minimal-ternary': 'off',
       // `Number()` and `parseInt()` differ for input such as `12px`
       'unicorn/prefer-number-coercion': 'off',
       'unicorn/prefer-spread': 'off',
       'unicorn/prefer-string-replace-all': 'off',
       'unicorn/prefer-top-level-await': 'off',
+      // Its fix misses `preventDefault()` calls on `window.event`, which do nothing
+      // in a passive listener
+      'unicorn/require-passive-events': 'off',
       'unicorn/single-line-block-comment-style': 'off',
       'unicorn/name-replacements': 'off',
 
-      // These suggest methods newer than ES2022, whatever the `target` and `lib`
-      // of the project are
+      // These suggest language features newer than ES2022 or web APIs newer than
+      // 2022, whatever the project targets
       'unicorn/no-array-reverse': 'off',
       'unicorn/no-array-sort': 'off',
       'unicorn/no-array-splice': 'off',
+      'unicorn/prefer-abort-signal-any': 'off',
       'unicorn/prefer-array-find': ['error', { checkFromLast: false }],
       'unicorn/prefer-array-from-async': 'off',
       'unicorn/prefer-array-last-methods': 'off',
+      'unicorn/prefer-dom-node-html-methods': 'off',
       'unicorn/prefer-group-by': 'off',
       'unicorn/prefer-iterator-helpers': 'off',
       'unicorn/prefer-iterator-to-array': 'off',
@@ -115,6 +125,7 @@ const config: Config[] = defineConfig(
       'unicorn/prefer-promise-try': 'off',
       'unicorn/prefer-promise-with-resolvers': 'off',
       'unicorn/prefer-set-methods': 'off',
+      'unicorn/prefer-url-can-parse': 'off',
 
       // https://github.com/azat-io/eslint-plugin-perfectionist
       'perfectionist/sort-imports': [
