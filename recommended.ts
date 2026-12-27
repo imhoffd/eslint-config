@@ -101,6 +101,8 @@ const config: Config[] = defineConfig(
       // disable the empty pattern rule because vitest and playwright
       // fixtures expect it to be used in test functions
       'no-empty-pattern': 'off',
+      // `beforeEach` and similar functions often assign to top-level variables
+      'unicorn/no-top-level-assignment-in-function': 'off',
     },
   },
   {
