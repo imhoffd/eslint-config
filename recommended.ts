@@ -106,6 +106,7 @@ const config: Config[] = defineConfig(
   {
     files: ['**/index.{js,jsx,ts,tsx}'],
     rules: {
+      'canonical/filename-match-exported': 'off',
       'import/prefer-default-export': 'off',
     },
   },

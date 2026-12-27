@@ -12,6 +12,10 @@ const config: Config[] = defineConfig(
     settings: {
       tailwindcss: {
         functions: ['clsx', 'cva', 'cn'],
+        // With a function in this list, the plugin checks the object keys in its
+        // arguments, but also takes variable names for classes, such as
+        // `className` in `clsx('p-2', className)`
+        parseKeyFunctions: [],
       },
     },
     rules: {

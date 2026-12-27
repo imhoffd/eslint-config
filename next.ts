@@ -18,7 +18,11 @@ const next = (nextCoreWebVitals as Config[])
         Object.entries(plugins).filter(([name]) => nextPlugins.has(name)),
       ),
     }),
-    languageOptions: { globals: languageOptions?.globals ?? {} },
+    // Only where upstream has them: an entry with nothing but `ignores` applies
+    // to all files, and any other key would end that
+    ...(languageOptions && {
+      languageOptions: { globals: languageOptions.globals ?? {} },
+    }),
     ...(rules && {
       rules: Object.fromEntries(
         Object.entries(rules).filter(([name]) => !name.startsWith('import/')),
