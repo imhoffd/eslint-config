@@ -30,12 +30,21 @@ const next = (nextCoreWebVitals as Config[])
     }),
   }))
 
-const config: Config[] = defineConfig(react, next, {
-  files: ['./src/pages/**/*', './src/app/**/*'],
-  rules: {
-    'canonical/filename-match-exported': 'off',
-    'import/prefer-default-export': 'off',
+const config: Config[] = defineConfig(
+  react,
+  next,
+  {
+    files: ['./src/pages/**/*', './src/app/**/*'],
+    rules: {
+      'canonical/filename-match-exported': 'off',
+      'import/prefer-default-export': 'off',
+    },
   },
-})
+  {
+    // Next.js needs the named export `useMDXComponents`
+    files: ['**/mdx-components.{js,jsx,ts,tsx}'],
+    rules: { 'import/prefer-default-export': 'off' },
+  },
+)
 
 export default config

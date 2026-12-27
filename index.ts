@@ -51,9 +51,25 @@ const config: Config[] = defineConfig(
         'error',
         { allowInterfaces: 'with-single-extends' },
       ],
+      // The strict preset, but with numbers allowed
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        {
+          allowAny: false,
+          allowBoolean: false,
+          allowNever: false,
+          allowNullish: false,
+          allowNumber: true,
+          allowRegExp: false,
+        },
+      ],
 
       // https://github.com/sindresorhus/eslint-plugin-unicorn/tree/main/docs/rules
       'unicorn/catch-error-name': 'off',
+      // Its fix gives names like `isShowPlace`, and it rejects names that a
+      // framework sets, such as `dynamicParams` in Next.js
+      'unicorn/consistent-boolean-name': 'off',
+      'unicorn/consistent-class-member-order': 'off',
       'unicorn/consistent-function-scoping': 'off',
       'unicorn/filename-case': 'off',
       'unicorn/no-array-callback-reference': 'off',
@@ -65,17 +81,51 @@ const config: Config[] = defineConfig(
       'unicorn/no-nested-ternary': 'off',
       'unicorn/no-null': 'off',
       'unicorn/no-process-exit': 'off',
+      // Some libraries pass context as `this`. TypeScript finds the mistakes with
+      // `noImplicitThis`.
+      'unicorn/no-this-outside-of-class': 'off',
       'unicorn/no-typeof-undefined': 'off',
       'unicorn/no-useless-undefined': 'off',
+      // Setting `onmessage` also starts a `MessagePort`
+      'unicorn/prefer-add-event-listener': 'off',
       'unicorn/prefer-code-point': 'off',
+      // The fixes of this rule and `prefer-early-return` give conditions such as
+      // `if (!(a && b))`
+      'unicorn/prefer-continue': 'off',
+      'unicorn/prefer-early-return': 'off',
       'unicorn/prefer-event-target': 'off',
       'unicorn/prefer-export-from': 'off',
       'unicorn/prefer-global-this': 'off',
+      'unicorn/prefer-minimal-ternary': 'off',
+      // `Number()` and `parseInt()` differ for input such as `12px`
+      'unicorn/prefer-number-coercion': 'off',
       'unicorn/prefer-spread': 'off',
       'unicorn/prefer-string-replace-all': 'off',
       'unicorn/prefer-top-level-await': 'off',
+      // Its fix misses `preventDefault()` calls on `window.event`, which do nothing
+      // in a passive listener
+      'unicorn/require-passive-events': 'off',
       'unicorn/single-line-block-comment-style': 'off',
       'unicorn/name-replacements': 'off',
+
+      // These suggest language features newer than ES2022 or web APIs newer than
+      // 2022, whatever the project targets
+      'unicorn/no-array-reverse': 'off',
+      'unicorn/no-array-sort': 'off',
+      'unicorn/no-array-splice': 'off',
+      'unicorn/prefer-abort-signal-any': 'off',
+      'unicorn/prefer-array-find': ['error', { checkFromLast: false }],
+      'unicorn/prefer-array-from-async': 'off',
+      'unicorn/prefer-array-last-methods': 'off',
+      'unicorn/prefer-dom-node-html-methods': 'off',
+      'unicorn/prefer-group-by': 'off',
+      'unicorn/prefer-iterator-helpers': 'off',
+      'unicorn/prefer-iterator-to-array': 'off',
+      'unicorn/prefer-iterator-zip': 'off',
+      'unicorn/prefer-promise-try': 'off',
+      'unicorn/prefer-promise-with-resolvers': 'off',
+      'unicorn/prefer-set-methods': 'off',
+      'unicorn/prefer-url-can-parse': 'off',
 
       // https://github.com/azat-io/eslint-plugin-perfectionist
       'perfectionist/sort-imports': [
@@ -144,6 +194,14 @@ const config: Config[] = defineConfig(
           ignoreCase: false,
         },
       ],
+    },
+  },
+  {
+    // JavaScript files cannot have type annotations. With `files` instead,
+    // ESLint would also pick up `.jsx` files in projects that don't lint them.
+    ignores: ['**/*.{ts,tsx,mts,cts}'],
+    rules: {
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
     },
   },
 )
