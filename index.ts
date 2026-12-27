@@ -58,6 +58,7 @@ const config: Config[] = defineConfig(
       'unicorn/filename-case': 'off',
       'unicorn/no-array-callback-reference': 'off',
       'unicorn/no-array-reduce': 'off',
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
       'unicorn/no-document-cookie': 'off',
       'unicorn/no-lonely-if': 'off',
       'unicorn/no-negated-condition': 'off',
@@ -73,6 +74,7 @@ const config: Config[] = defineConfig(
       'unicorn/prefer-spread': 'off',
       'unicorn/prefer-string-replace-all': 'off',
       'unicorn/prefer-top-level-await': 'off',
+      'unicorn/single-line-block-comment-style': 'off',
       'unicorn/name-replacements': 'off',
 
       // https://github.com/azat-io/eslint-plugin-perfectionist
