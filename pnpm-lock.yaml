@@ -43,8 +43,8 @@ importers:
         version: 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
     devDependencies:
       '@imhoff/prettier-config':
-        specifier: ^2.2.0
-        version: 2.2.0(prettier@3.10.3)
+        specifier: ^2.2.1
+        version: 2.2.1(prettier@3.10.3)
       '@types/node':
         specifier: ^22.13.0
         version: 22.20.8
@@ -404,8 +404,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@imhoff/prettier-config@2.2.0':
-    resolution: {integrity: sha512-KulQ7qOg5eqVnnIkGjtIVsUr8Vjdmm3penVZ41+1eQOlljD+k8Dk287Ewh//MyA+BahgitQV4xH5mUT+a1T+mw==}
+  '@imhoff/prettier-config@2.2.1':
+    resolution: {integrity: sha512-PpdXrzanOgwNchIxydSZDkrg7awjhRaqxMls9bbm+tJ1IrNzc/Fqr3ucDN+ACA+ESRJ8wliL3652XQ9GlOwiNQ==}
     peerDependencies:
       prettier: ^3.0.0
 
@@ -2700,7 +2700,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@imhoff/prettier-config@2.2.0(prettier@3.10.3)':
+  '@imhoff/prettier-config@2.2.1(prettier@3.10.3)':
     dependencies:
       prettier: 3.10.3
 

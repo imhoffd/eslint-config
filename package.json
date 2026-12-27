@@ -98,7 +98,7 @@
     "typescript-eslint": "^8.77.0"
   },
   "devDependencies": {
-    "@imhoff/prettier-config": "^2.2.0",
+    "@imhoff/prettier-config": "^2.2.1",
     "@types/node": "^22.13.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
