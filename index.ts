@@ -1,50 +1,18 @@
-import { createRequire } from 'node:module'
 import eslint from '@eslint/js'
 import { type Config, defineConfig } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 import prettier from 'eslint-plugin-prettier/recommended'
-import tailwindcss from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
 import perfectionist from 'eslint-plugin-perfectionist'
-import oxlint from 'eslint-plugin-oxlint'
-
-// Without a CSS entry point, eslint-plugin-tailwindcss crashes on the first
-// class name it finds. Fall back to Tailwind's default theme.
-const getDefaultTailwindCss = (): string | undefined => {
-  try {
-    return createRequire(import.meta.url).resolve('tailwindcss/index.css')
-  } catch {
-    return undefined
-  }
-}
-
-const defaultTailwindCss = getDefaultTailwindCss()
-
-// Only the plugins and rules are used. The upstream config also has `files`,
-// which would make ESLint pick up `.vue` and `.svelte` files that this config
-// has no parser for.
-const tailwindRecommended = tailwindcss.configs.recommended as Config
 
 const config: Config[] = defineConfig(
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   prettier,
-  {
-    name: 'tailwindcss/recommended',
-    plugins: tailwindRecommended.plugins,
-    rules: tailwindRecommended.rules,
-  },
   unicorn.configs.recommended,
-  oxlint.configs['flat/recommended'],
   {
     plugins: {
       perfectionist,
-    },
-    settings: {
-      tailwindcss: {
-        functions: ['clsx', 'cva', 'cn'],
-        ...(defaultTailwindCss && { cssConfigPath: defaultTailwindCss }),
-      },
     },
     rules: {
       // https://eslint.org/docs/rules/
@@ -83,9 +51,6 @@ const config: Config[] = defineConfig(
         'error',
         { allowInterfaces: 'with-single-extends' },
       ],
-
-      // https://github.com/francoismassart/eslint-plugin-tailwindcss/tree/master/docs/rules
-      'tailwindcss/no-arbitrary-value': 'off',
 
       // https://github.com/sindresorhus/eslint-plugin-unicorn/tree/main/docs/rules
       'unicorn/catch-error-name': 'off',

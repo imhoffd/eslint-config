@@ -1,11 +1,8 @@
 import index from './index.js'
-import { fixupPluginRules } from '@eslint/compat'
+import type { ESLint } from 'eslint'
 import { type Config, defineConfig } from 'eslint/config'
 import canonical from 'eslint-plugin-canonical'
-// @ts-expect-error -- the package has no types
-import importAlias from 'eslint-plugin-import-alias'
-import { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
-import { importPlugin } from './plugins.js'
+import importX, { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
 
 const { settings: importSettings } = importConfigs.typescript
 
@@ -14,9 +11,9 @@ const config: Config[] = defineConfig(
   {
     plugins: {
       canonical,
-      'import': importPlugin,
-      // Uses a context method that ESLint 10 removed
-      'import-alias': fixupPluginRules(importAlias),
+      // eslint-plugin-import does not support ESLint 10. This fork is registered
+      // as `import` to keep the rule names.
+      import: importX as unknown as ESLint.Plugin,
     },
     settings: {
       ...importSettings,
@@ -79,35 +76,6 @@ const config: Config[] = defineConfig(
       ],
       'import/no-duplicates': 'error',
       'import/no-mutable-exports': 'error',
-
-      // https://github.com/steelsojka/eslint-import-alias
-      'import-alias/import-alias': [
-        'error',
-        {
-          relativeDepth: 1,
-          aliases: [
-            {
-              alias: '@src',
-              matcher: '^src',
-            },
-            {
-              alias: '@fp',
-              matcher: '^src/lib/fp',
-            },
-            {
-              alias: '@public',
-              matcher: '^public',
-            },
-          ],
-        },
-      ],
-
-      // https://github.com/francoismassart/eslint-plugin-tailwindcss/tree/master/docs/rules
-      'tailwindcss/classnames-order': 'error',
-      'tailwindcss/enforces-negative-arbitrary-values': 'error',
-      'tailwindcss/enforces-shorthand': 'error',
-      'tailwindcss/no-contradicting-classname': 'error',
-      'tailwindcss/no-custom-classname': 'error',
     },
   },
   {
@@ -116,8 +84,6 @@ const config: Config[] = defineConfig(
       './**/*.{stories,spec,test,testcases,css}.{js,jsx,ts,tsx}',
       // config files
       '**/*.config.{js,ts}',
-      // fp-ts and fp-ts-std re-export facade
-      './src/lib/fp/**/*.ts',
     ],
     rules: {
       'canonical/filename-match-exported': 'off',

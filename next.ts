@@ -1,73 +1,37 @@
 import { type Config, defineConfig } from 'eslint/config'
 import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
-import react from 'eslint-plugin-react'
-import tseslint from 'typescript-eslint'
-import { importPlugin, reactPlugin } from './plugins.js'
-import recommended from './recommended.js'
+import react from './react.js'
 
-const sharedPlugins: Config['plugins'] = {
-  '@typescript-eslint': tseslint.plugin,
-  'import': importPlugin,
-  'react': reactPlugin,
-}
+// ./react.js and ./recommended.js provide the other plugins. ESLint does not
+// allow two different plugins under one name.
+const nextPlugins = new Set(['@next/next', 'jsx-a11y'])
 
-const next = (nextCoreWebVitals as Config[]).map(
-  ({ plugins, settings, ...config }): Config => ({
+// Leaves out the parsers, which would replace the one that rules with type
+// information need, and the import rule and settings, which would override
+// ./recommended.js
+const next = (nextCoreWebVitals as Config[])
+  .filter(({ name }) => name !== 'next/typescript')
+  .map(({ plugins, settings, languageOptions, rules, ...config }): Config => ({
     ...config,
     ...(plugins && {
       plugins: Object.fromEntries(
-        Object.entries(plugins).map(([name, plugin]) => [
-          name,
-          sharedPlugins[name] ?? plugin,
-        ]),
+        Object.entries(plugins).filter(([name]) => nextPlugins.has(name)),
       ),
     }),
-    // eslint-plugin-import-x reads `import-x/` settings
-    ...(settings && {
-      settings: Object.fromEntries(
-        Object.entries(settings).map(([name, value]) => [
-          name.replace(/^import\//, 'import-x/'),
-          value,
-        ]),
+    languageOptions: { globals: languageOptions?.globals ?? {} },
+    ...(rules && {
+      rules: Object.fromEntries(
+        Object.entries(rules).filter(([name]) => !name.startsWith('import/')),
       ),
     }),
-  }),
-)
+  }))
 
-const config: Config[] = defineConfig(
-  { ...react.configs.flat.recommended, plugins: { react: reactPlugin } },
-  next,
-  // Comes last so that its oxlint config also applies to the rules above
-  recommended,
-  {
-    rules: {
-      // https://github.com/jsx-eslint/eslint-plugin-react
-      'react/react-in-jsx-scope': 'error',
-      'react/function-component-definition': [
-        'error',
-        {
-          namedComponents: 'arrow-function',
-          unnamedComponents: 'arrow-function',
-        },
-      ],
-      'react/button-has-type': 'error',
-      'react/jsx-no-leaked-render': ['error', { validStrategies: ['ternary'] }],
-      'react/forward-ref-uses-ref': 'error',
-      'react/no-unstable-nested-components': ['error', { allowAsProps: true }],
-
-      // https://github.com/facebook/react/tree/main/packages/eslint-plugin-react-hooks
-      // The oxlint config turns this off, but oxlint only reports it with its
-      // `react` plugin, which is not on by default
-      'react-hooks/exhaustive-deps': 'warn',
-    },
+const config: Config[] = defineConfig(react, next, {
+  files: ['./src/pages/**/*', './src/app/**/*'],
+  rules: {
+    'canonical/filename-match-exported': 'off',
+    'import/prefer-default-export': 'off',
   },
-  {
-    files: ['./src/pages/**/*', './src/app/**/*'],
-    rules: {
-      'canonical/filename-match-exported': 'off',
-      'import/prefer-default-export': 'off',
-    },
-  },
-)
+})
 
 export default config

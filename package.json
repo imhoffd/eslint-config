@@ -25,6 +25,18 @@
       "types": "./next.d.ts",
       "default": "./next.js"
     },
+    "./react": {
+      "types": "./react.d.ts",
+      "default": "./react.js"
+    },
+    "./tailwind": {
+      "types": "./tailwind.d.ts",
+      "default": "./tailwind.js"
+    },
+    "./oxlint": {
+      "types": "./oxlint.d.ts",
+      "default": "./oxlint.js"
+    },
     "./package.json": "./package.json"
   },
   "engines": {
@@ -51,10 +63,14 @@
     "index.d.ts",
     "recommended.js",
     "recommended.d.ts",
+    "react.js",
+    "react.d.ts",
     "next.js",
     "next.d.ts",
-    "plugins.js",
-    "plugins.d.ts"
+    "tailwind.js",
+    "tailwind.d.ts",
+    "oxlint.js",
+    "oxlint.d.ts"
   ],
   "publishConfig": {
     "access": "public"
@@ -65,22 +81,19 @@
     "prettier": "prettier \"**/*.{ts,json,md,yml}\"",
     "build": "tsc",
     "prepare": "pnpm run build",
-    "test": "node --import ./index.js --import ./recommended.js --import ./next.js --eval 0"
+    "test": "node --import ./index.js --import ./recommended.js --import ./react.js --import ./next.js --import ./tailwind.js --import ./oxlint.js --eval 0"
   },
   "packageManager": "pnpm@10.34.10",
   "dependencies": {
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
-    "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-canonical": "^5.1.3",
-    "eslint-plugin-import-alias": "^1.2.0",
     "eslint-plugin-import-x": "^4.20.4",
-    "eslint-plugin-oxlint": "~1.99.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-tailwindcss": "^4.4.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-unicorn": "^81.0.2",
     "typescript-eslint": "^8.77.0"
   },
@@ -88,6 +101,9 @@
     "@imhoff/prettier-config": "^2.2.0",
     "@types/node": "^22.13.0",
     "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "eslint-plugin-oxlint": "~1.99.0",
+    "eslint-plugin-tailwindcss": "^4.4.0",
     "next": "^16.5.3",
     "oxlint": "~1.99.0",
     "prettier": "^3.10.3",
@@ -98,14 +114,20 @@
   },
   "peerDependencies": {
     "eslint": "^10.4.0",
-    "next": ">=15",
-    "oxlint": "~1.99.0",
+    "eslint-config-next": "^16.0.0",
+    "eslint-plugin-oxlint": ">=1.0.0",
+    "eslint-plugin-tailwindcss": "^4.0.0",
     "prettier": ">=3.0.0",
-    "tailwindcss": "^4.0.0",
     "typescript": ">=4.8.4 <6.1.0"
   },
   "peerDependenciesMeta": {
-    "next": {
+    "eslint-config-next": {
+      "optional": true
+    },
+    "eslint-plugin-oxlint": {
+      "optional": true
+    },
+    "eslint-plugin-tailwindcss": {
       "optional": true
     }
   },
