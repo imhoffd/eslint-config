@@ -26,6 +26,9 @@ const config: Config[] = defineConfig(
       'tailwindcss/no-arbitrary-value': 'off',
       'tailwindcss/no-contradicting-classname': 'error',
       'tailwindcss/no-custom-classname': 'error',
+      // Its fix turns `px` into `rem`, which is a different size unless the root
+      // font size is 16px
+      'tailwindcss/no-unnecessary-arbitrary-value': 'off',
     },
   },
 )

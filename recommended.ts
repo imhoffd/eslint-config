@@ -34,7 +34,12 @@ const config: Config[] = defineConfig(
       ],
 
       // https://github.com/gajus/eslint-plugin-canonical
-      'canonical/filename-match-exported': 'error',
+      // Accepts the exported name as it is (the plugin leaves a name alone if it
+      // does not know the transform) or in kebab case
+      'canonical/filename-match-exported': [
+        'error',
+        { transforms: ['none', 'kebab'] },
+      ],
 
       // https://github.com/typescript-eslint/typescript-eslint/tree/master/packages/eslint-plugin/docs/rules
       '@typescript-eslint/array-type': 'error',
@@ -79,11 +84,19 @@ const config: Config[] = defineConfig(
     },
   },
   {
+    // JavaScript files cannot have type annotations. With `files` instead,
+    // ESLint would also pick up `.jsx` files in projects that don't lint them.
+    ignores: ['**/*.{ts,tsx,mts,cts}'],
+    rules: {
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
+    },
+  },
+  {
     files: [
       // tests, stories, etc.
       './**/*.{stories,spec,test,testcases,css}.{js,jsx,ts,tsx}',
       // config files
-      '**/*.config.{js,ts}',
+      '**/*.config.{js,mjs,cjs,ts,mts,cts}',
     ],
     rules: {
       'canonical/filename-match-exported': 'off',

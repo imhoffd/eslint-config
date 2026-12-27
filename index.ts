@@ -51,6 +51,18 @@ const config: Config[] = defineConfig(
         'error',
         { allowInterfaces: 'with-single-extends' },
       ],
+      // The strict preset, but with numbers allowed
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        {
+          allowAny: false,
+          allowBoolean: false,
+          allowNever: false,
+          allowNullish: false,
+          allowNumber: true,
+          allowRegExp: false,
+        },
+      ],
 
       // https://github.com/sindresorhus/eslint-plugin-unicorn/tree/main/docs/rules
       'unicorn/catch-error-name': 'off',
@@ -171,6 +183,14 @@ const config: Config[] = defineConfig(
           ignoreCase: false,
         },
       ],
+    },
+  },
+  {
+    // JavaScript files cannot have type annotations. With `files` instead,
+    // ESLint would also pick up `.jsx` files in projects that don't lint them.
+    ignores: ['**/*.{ts,tsx,mts,cts}'],
+    rules: {
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
     },
   },
 )
