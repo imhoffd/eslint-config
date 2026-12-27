@@ -41,6 +41,11 @@ const config: Config[] = defineConfig(
       // Disabled until they add an option to ignore it in `switch` statements
       '@typescript-eslint/no-unnecessary-condition': 'off',
       '@typescript-eslint/no-unnecessary-type-parameters': 'off',
+      // Instead of the unicorn rule, which also reports arrays of strings
+      '@typescript-eslint/require-array-sort-compare': [
+        'error',
+        { ignoreStringArrays: true },
+      ],
       '@typescript-eslint/require-await': 'off',
       '@typescript-eslint/triple-slash-reference': 'off',
       '@typescript-eslint/unbound-method': 'off',
@@ -84,6 +89,8 @@ const config: Config[] = defineConfig(
       // Some libraries pass context as `this`. TypeScript finds the mistakes with
       // `noImplicitThis`.
       'unicorn/no-this-outside-of-class': 'off',
+      // Tests, caches and lazy setup often assign to top-level variables
+      'unicorn/no-top-level-assignment-in-function': 'off',
       'unicorn/no-typeof-undefined': 'off',
       'unicorn/no-useless-undefined': 'off',
       // Setting `onmessage` also starts a `MessagePort`
@@ -99,9 +106,15 @@ const config: Config[] = defineConfig(
       'unicorn/prefer-minimal-ternary': 'off',
       // `Number()` and `parseInt()` differ for input such as `12px`
       'unicorn/prefer-number-coercion': 'off',
+      // A wrong reorder can break a null check that protects the next condition
+      'unicorn/prefer-simple-condition-first': 'off',
       'unicorn/prefer-spread': 'off',
       'unicorn/prefer-string-replace-all': 'off',
+      // Its fix can give code that fails `no-constant-binary-expression`
+      'unicorn/prefer-string-slice': 'off',
       'unicorn/prefer-top-level-await': 'off',
+      // `@typescript-eslint/require-array-sort-compare` replaces it
+      'unicorn/require-array-sort-compare': 'off',
       // Its fix misses `preventDefault()` calls on `window.event`, which do nothing
       // in a passive listener
       'unicorn/require-passive-events': 'off',
