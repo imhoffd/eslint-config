@@ -1,10 +1,28 @@
 import index from './index.js'
-import tseslint, { type ConfigArray } from 'typescript-eslint'
+import type { ESLint } from 'eslint'
+import { type Config, defineConfig } from 'eslint/config'
+import canonical from 'eslint-plugin-canonical'
+import importX, { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
 
-const config: ConfigArray = tseslint.config(
+const { settings: importSettings } = importConfigs.typescript
+
+const config: Config[] = defineConfig(
   index,
   {
-    plugins: {},
+    plugins: {
+      canonical,
+      // eslint-plugin-import does not support ESLint 10. This fork is registered
+      // as `import` to keep the rule names.
+      import: importX as unknown as ESLint.Plugin,
+    },
+    settings: {
+      ...importSettings,
+      // Use the built-in resolver. The upstream config needs
+      // eslint-import-resolver-typescript to be installed.
+      'import-x/resolver': {
+        node: { extensions: importSettings?.['import-x/extensions'] },
+      },
+    },
     rules: {
       // https://eslint.org/docs/rules/
       'no-shadow': 'off',
@@ -16,7 +34,7 @@ const config: ConfigArray = tseslint.config(
       ],
 
       // https://github.com/gajus/eslint-plugin-canonical
-      // 'canonical/filename-match-exported': 'error',
+      'canonical/filename-match-exported': 'error',
 
       // https://github.com/typescript-eslint/typescript-eslint/tree/master/packages/eslint-plugin/docs/rules
       '@typescript-eslint/array-type': 'error',
@@ -45,49 +63,19 @@ const config: ConfigArray = tseslint.config(
       '@typescript-eslint/no-shadow': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
 
-      // https://github.com/benmosher/eslint-plugin-import
-      // 'import/first': 'error',
-      // 'import/prefer-default-export': ['error', { target: 'any' }],
-      // 'import/newline-after-import': 'error',
-      // 'import/no-anonymous-default-export': [
-      //   'error',
-      //   {
-      //     allowCallExpression: true,
-      //     allowObject: true,
-      //   },
-      // ],
-      // 'import/no-duplicates': 'error',
-      // 'import/no-mutable-exports': 'error',
-
-      // // https://github.com/steelsojka/eslint-import-alias
-      // 'import-alias/import-alias': [
-      //   'error',
-      //   {
-      //     relativeDepth: 1,
-      //     aliases: [
-      //       {
-      //         alias: '@src',
-      //         matcher: '^src',
-      //       },
-      //       {
-      //         alias: '@fp',
-      //         matcher: '^src/lib/fp',
-      //       },
-      //       {
-      //         alias: '@public',
-      //         matcher: '^public',
-      //       },
-      //     ],
-      //   },
-      // ],
-
-      // https://github.com/francoismassart/eslint-plugin-tailwindcss/tree/master/docs/rules
-      'tailwindcss/classnames-order': 'error',
-      'tailwindcss/enforces-negative-arbitrary-values': 'error',
-      'tailwindcss/enforces-shorthand': 'error',
-      'tailwindcss/migration-from-tailwind-2': 'error',
-      'tailwindcss/no-contradicting-classname': 'error',
-      'tailwindcss/no-custom-classname': 'error',
+      // https://github.com/un-ts/eslint-plugin-import-x
+      'import/first': 'error',
+      'import/prefer-default-export': ['error', { target: 'any' }],
+      'import/newline-after-import': 'error',
+      'import/no-anonymous-default-export': [
+        'error',
+        {
+          allowCallExpression: true,
+          allowObject: true,
+        },
+      ],
+      'import/no-duplicates': 'error',
+      'import/no-mutable-exports': 'error',
     },
   },
   {
@@ -95,13 +83,11 @@ const config: ConfigArray = tseslint.config(
       // tests, stories, etc.
       './**/*.{stories,spec,test,testcases,css}.{js,jsx,ts,tsx}',
       // config files
-      '*.config.{js,ts}',
-      // fp-ts and fp-ts-std re-export facade
-      './src/lib/fp/**/*.ts',
+      '**/*.config.{js,ts}',
     ],
     rules: {
-      // 'canonical/filename-match-exported': 'off',
-      // 'import/prefer-default-export': 'off',
+      'canonical/filename-match-exported': 'off',
+      'import/prefer-default-export': 'off',
     },
   },
   {
@@ -118,9 +104,9 @@ const config: ConfigArray = tseslint.config(
     },
   },
   {
-    files: ['index.{js,jsx,ts,tsx}'],
+    files: ['**/index.{js,jsx,ts,tsx}'],
     rules: {
-      // 'import/prefer-default-export': 'off',
+      'import/prefer-default-export': 'off',
     },
   },
 )

@@ -1,37 +1,37 @@
-import tseslint, { type ConfigArray } from 'typescript-eslint'
-import recommended from './recommended.js'
-import react from 'eslint-plugin-react'
+import { type Config, defineConfig } from 'eslint/config'
+import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
+import react from './react.js'
 
-const config: ConfigArray = tseslint.config(
-  recommended,
-  react.configs.flat.recommended,
-  {
-    plugins: {
-      react,
-    },
-    rules: {
-      // https://github.com/jsx-eslint/eslint-plugin-react
-      'react/react-in-jsx-scope': 'error',
-      'react/function-component-definition': [
-        'error',
-        {
-          namedComponents: 'arrow-function',
-          unnamedComponents: 'arrow-function',
-        },
-      ],
-      'react/button-has-type': 'error',
-      'react/jsx-no-leaked-render': ['error', { validStrategies: ['ternary'] }],
-      'react/forward-ref-uses-ref': 'error',
-      'react/no-unstable-nested-components': ['error', { allowAsProps: true }],
-    },
+// ./react.js and ./recommended.js provide the other plugins. ESLint does not
+// allow two different plugins under one name.
+const nextPlugins = new Set(['@next/next', 'jsx-a11y'])
+
+// Leaves out the parsers, which would replace the one that rules with type
+// information need, and the import rule and settings, which would override
+// ./recommended.js
+const next = (nextCoreWebVitals as Config[])
+  .filter(({ name }) => name !== 'next/typescript')
+  .map(({ plugins, settings, languageOptions, rules, ...config }): Config => ({
+    ...config,
+    ...(plugins && {
+      plugins: Object.fromEntries(
+        Object.entries(plugins).filter(([name]) => nextPlugins.has(name)),
+      ),
+    }),
+    languageOptions: { globals: languageOptions?.globals ?? {} },
+    ...(rules && {
+      rules: Object.fromEntries(
+        Object.entries(rules).filter(([name]) => !name.startsWith('import/')),
+      ),
+    }),
+  }))
+
+const config: Config[] = defineConfig(react, next, {
+  files: ['./src/pages/**/*', './src/app/**/*'],
+  rules: {
+    'canonical/filename-match-exported': 'off',
+    'import/prefer-default-export': 'off',
   },
-  {
-    files: ['./src/pages/**/*', './src/app/**/*'],
-    rules: {
-      // 'canonical/filename-match-exported': 'off',
-      // 'import/prefer-default-export': 'off',
-    },
-  },
-)
+})
 
 export default config

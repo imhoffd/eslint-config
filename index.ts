@@ -1,32 +1,30 @@
 import eslint from '@eslint/js'
-import tseslint, { type ConfigArray } from 'typescript-eslint'
+import { type Config, defineConfig } from 'eslint/config'
+import tseslint from 'typescript-eslint'
 import prettier from 'eslint-plugin-prettier/recommended'
-import tailwindcss from 'eslint-plugin-tailwindcss'
 import unicorn from 'eslint-plugin-unicorn'
 import perfectionist from 'eslint-plugin-perfectionist'
-import oxlint from 'eslint-plugin-oxlint'
 
-const config: ConfigArray = tseslint.config(
+const config: Config[] = defineConfig(
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   prettier,
-  tailwindcss.configs['flat/recommended'],
   unicorn.configs.recommended,
-  oxlint.configs['flat/recommended'],
   {
     plugins: {
       perfectionist,
-    },
-    settings: {
-      tailwindcss: {
-        callees: ['clsx', 'cva', 'cn'],
-      },
     },
     rules: {
       // https://eslint.org/docs/rules/
       'curly': ['error', 'all'],
       'no-constant-condition': 'off',
       'no-fallthrough': 'off',
+      // The defaults allow functions in blocks since ESLint 9
+      'no-inner-declarations': [
+        'error',
+        'functions',
+        { blockScopedFunctions: 'disallow' },
+      ],
       'sort-imports': 'off',
 
       // https://github.com/typescript-eslint/typescript-eslint/tree/master/packages/eslint-plugin/docs/rules
@@ -54,9 +52,6 @@ const config: ConfigArray = tseslint.config(
         { allowInterfaces: 'with-single-extends' },
       ],
 
-      // https://github.com/francoismassart/eslint-plugin-tailwindcss/tree/master/docs/rules
-      'tailwindcss/no-arbitrary-value': 'off',
-
       // https://github.com/sindresorhus/eslint-plugin-unicorn/tree/main/docs/rules
       'unicorn/catch-error-name': 'off',
       'unicorn/consistent-function-scoping': 'off',
@@ -78,7 +73,7 @@ const config: ConfigArray = tseslint.config(
       'unicorn/prefer-spread': 'off',
       'unicorn/prefer-string-replace-all': 'off',
       'unicorn/prefer-top-level-await': 'off',
-      'unicorn/prevent-abbreviations': 'off',
+      'unicorn/name-replacements': 'off',
 
       // https://github.com/azat-io/eslint-plugin-perfectionist
       'perfectionist/sort-imports': [
@@ -86,35 +81,45 @@ const config: ConfigArray = tseslint.config(
         {
           internalPattern: ['^~/.*', '^@src/.*'],
           groups: [
-            'type',
-            ['builtin', 'external'],
+            'type-import',
+            ['value-builtin', 'value-external'],
             'fp-type',
             'fp',
             'public',
-            'internal-type',
-            'internal',
-            ['parent-type', 'sibling-type', 'index-type'],
-            ['parent', 'sibling', 'index'],
-            'unknown',
+            'type-internal',
+            'value-internal',
+            ['type-parent', 'type-sibling', 'type-index'],
+            ['value-parent', 'value-sibling', 'value-index'],
+            ['import-equals', 'unknown'],
           ],
-          customGroups: {
-            value: {
-              fp: '^@fp/.*',
-              public: '^@public/.*',
+          customGroups: [
+            // keep `import x = require('x')` after all other imports
+            { groupName: 'import-equals', modifiers: ['ts-equals', 'value'] },
+            {
+              groupName: 'fp-type',
+              elementNamePattern: '^@fp/.*',
+              modifiers: ['type'],
             },
-            type: {
-              'fp-type': '^@fp/.*',
+            {
+              groupName: 'fp',
+              elementNamePattern: '^@fp/.*',
+              modifiers: ['value'],
             },
-          },
+            {
+              groupName: 'public',
+              elementNamePattern: '^@public/.*',
+              modifiers: ['value'],
+            },
+          ],
         },
       ],
       'perfectionist/sort-named-imports': [
         'error',
-        { groupKind: 'types-first', ignoreCase: false },
+        { groups: ['type-import', 'value-import'], ignoreCase: false },
       ],
       'perfectionist/sort-named-exports': [
         'error',
-        { groupKind: 'types-first', ignoreCase: false },
+        { groups: ['type-export', 'value-export'], ignoreCase: false },
       ],
       'perfectionist/sort-jsx-props': [
         'error',
@@ -127,13 +132,13 @@ const config: ConfigArray = tseslint.config(
             'callback',
             'asChild',
           ],
-          customGroups: {
-            asChild: '^asChild$',
-            callback: '^on[A-Z]',
-            capitalized: '^[A-Z]',
-            key: '^key$',
-            ref: '^ref$',
-          },
+          customGroups: [
+            { groupName: 'asChild', elementNamePattern: '^asChild$' },
+            { groupName: 'callback', elementNamePattern: '^on[A-Z]' },
+            { groupName: 'capitalized', elementNamePattern: '^[A-Z]' },
+            { groupName: 'key', elementNamePattern: '^key$' },
+            { groupName: 'ref', elementNamePattern: '^ref$' },
+          ],
           ignoreCase: false,
         },
       ],
